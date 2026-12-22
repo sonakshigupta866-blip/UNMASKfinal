@@ -10,6 +10,8 @@
   <link rel="apple-touch-icon" href="logo-icon.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="safety.css">
+  <link rel="stylesheet" href="chatbot.css">
 </head>
 <body>
   <script src="intro.js"></script>
@@ -31,6 +33,7 @@
         <button role="tab" id="tab-clip" aria-controls="panel-clip" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">▶</span><span data-i18n="clip.nav"></span></button>
         <button role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🧪</span><span data-i18n="nav.lab"></span></button>
         <p class="navhead" data-i18n="nav.learn"></p>
+        <button role="tab" id="tab-safety" aria-controls="panel-safety" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">🛡️</span><span id="safety-label"></span></button>
         <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1"><span class="ico" aria-hidden="true">ℹ️</span><span data-i18n="nav.about"></span></button>
       </nav>
 
@@ -137,6 +140,7 @@
       </section>
 
       <!-- INFO SECTIONS (filled from i18n.js) -->
+      <section id="panel-safety" role="tabpanel" aria-labelledby="tab-safety" class="panel single info-panel" hidden></section>
       <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" class="panel single info-panel" hidden></section>
 
       <footer>
@@ -152,5 +156,7 @@
   <script src="samples.js"></script>
   <script src="cases.js"></script>
   <script src="app.js"></script>
+  <script src="safety.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>
