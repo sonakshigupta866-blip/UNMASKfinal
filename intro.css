@@ -1,0 +1,61 @@
+/* Unmask — intro animation (see intro.js). Colours come from styles.css. */
+.intro-on { overflow: hidden; }
+.shell { transition: opacity .5s ease .35s; }
+.intro-on .shell { opacity: 0; transition: none; }
+.intro-landing .logo-full { visibility: hidden; } /* the intro logo is on its way there */
+
+.intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+.intro-landing .intro { pointer-events: none; }
+.intro-landing .intro-skip { visibility: hidden; }
+.intro-stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.intro-stage > * { grid-area: 1 / 1; }
+
+/* ---------- the message, drawn as two halves that later slide apart ---------- */
+.intro-card {
+  position: relative; width: min(410px, calc(100vw - 32px)); padding: 20px 24px 24px; overflow: hidden; opacity: 0;
+  background: var(--panel-solid); border: 1px solid var(--line-strong); border-radius: 20px 20px 20px 5px;
+}
+.intro-left { clip-path: inset(0 50% 0 0); }
+.intro-right { clip-path: inset(0 0 0 50%); }
+.intro-from { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.intro-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; font-size: clamp(17px, 5vw, 21px); line-height: 1.5; white-space: nowrap; }
+.intro-line mark { color: inherit; padding: 0 5px; margin-left: -5px; border-radius: 5px; background: linear-gradient(rgba(255, 92, 122, .34), rgba(255, 92, 122, .34)) no-repeat 0 0 / 0 100%; }
+.intro-line span { font-size: 12.5px; font-weight: 600; color: #ffb3c3; opacity: 0; }
+.intro-beam { position: absolute; inset: 0; opacity: 0; border-bottom: 2px solid var(--sky); background: linear-gradient(to top, rgba(142, 225, 253, .2), transparent 34px); transform: translateY(-100%); }
+
+/* ---------- the logo, revealed from the centre outwards ---------- */
+.intro-logo { position: relative; width: min(338px, 78vw); aspect-ratio: 338 / 208; transform-origin: 0 0; filter: drop-shadow(0 0 18px rgba(142, 225, 253, .25)); }
+.intro-logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-shield { clip-path: inset(0 50% 27% 50%); }
+.intro-words { clip-path: inset(73% 50% 0 50%); }
+
+.intro-skip {
+  position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(9, 21, 47, .8);
+  color: var(--text); font: 600 13px var(--sans); cursor: pointer;
+}
+.intro-skip:hover { border-color: var(--cyan); background: var(--panel-2); }
+
+/* ---------- timeline ---------- */
+.play .intro-left { animation: intro-in .4s ease-out both, intro-open-left .7s cubic-bezier(.6, 0, .3, 1) 2.45s forwards; }
+.play .intro-right { animation: intro-in .4s ease-out both, intro-open-right .7s cubic-bezier(.6, 0, .3, 1) 2.45s forwards; }
+.play .intro-beam { animation: intro-scan 1.25s linear .6s; }
+.play .intro-line mark { animation: intro-mark .3s ease-out both; }
+.play .intro-line span { animation: intro-tag .25s ease-out both; }
+.play .intro-line:nth-of-type(3) :is(mark, span) { animation-delay: 1.15s; }
+.play .intro-line:nth-of-type(4) :is(mark, span) { animation-delay: 1.4s; }
+.play .intro-line:nth-of-type(5) :is(mark, span) { animation-delay: 1.65s; }
+.play .intro-shield { animation: intro-shield .8s cubic-bezier(.4, 0, .2, 1) 2.55s both; }
+.play .intro-words { animation: intro-words .55s cubic-bezier(.3, 0, .2, 1) 3.1s both; }
+
+@keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-open-left { to { opacity: 0; transform: translateX(-55%); } }
+@keyframes intro-open-right { to { opacity: 0; transform: translateX(55%); } }
+@keyframes intro-scan {
+  from { opacity: 1; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-mark { to { background-size: 100% 100%; } }
+@keyframes intro-tag { to { opacity: 1; } }
+@keyframes intro-shield { from { clip-path: inset(0 50% 27% 50%); } to { clip-path: inset(0 0 27% 0); } }
+@keyframes intro-words { from { clip-path: inset(73% 50% 0 50%); } to { clip-path: inset(73% 0 0 0); } }
