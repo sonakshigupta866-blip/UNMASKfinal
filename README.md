@@ -28,14 +28,16 @@ Opening the source edition directly from disk can block sample media loading. Th
 
 | File | Purpose |
 |---|---|
-| index.html and styles.css | Six sections, layout and mobile styling |
+| index.html and styles.css | Seven sections, layout and mobile styling |
 | intro.js and intro.css | Opening animation with a Skip intro button (settings at the top of intro.js) |
 | app.js | Input handling, results, media previews and the classroom experiment |
 | engine.js | Message patterns, link checks, Unicode handling and sender profile rules |
 | forensics.js | Image metadata and JPEG recompression heatmap using Canvas |
 | i18n.js | English and Hindi interface, explanations and project overview |
 | samples.js and cases.js | Demonstration set and challenge set |
-| engine.test.js, evaluate.js and evaluation.example.jsonl | Optional local tests and labelled message evaluation |
+| safety.js and safety.css | Before and after a cyber crime: steps, helpline and official links in English and Hindi |
+| chatbot.js and chatbot.css | Guide chatbot that points people to the right section. It matches words and does not use AI (word lists at the top of chatbot.js) |
+| engine.test.js, chatbot.test.js, evaluate.js and evaluation.example.jsonl | Optional local tests and labelled message evaluation |
 | DEMO.md | Presentation script, experiment and viva questions |
 
 The image input accepts JPEG, PNG or WebP up to 12 MiB and 32 megapixels. The audio and video tab accepts browser-playable files up to 20 MiB and three minutes. Its metadata check searches only the first and last 128 KiB for a few strings. An editable file marker is weak evidence. For your own clips enter the words manually. The app cannot verify identities, infer AI authorship, recognise a cloned voice, detect a face swap or establish whether a claim is true.
@@ -46,7 +48,7 @@ Inputs are processed in the browser. The app does not upload them or write them 
 
 With Node.js 20 or later, run the following from the project folder. No npm packages are required.
 
-    node --test engine.test.js
+    node --test engine.test.js chatbot.test.js
     node evaluate.js evaluation.example.jsonl
 
 The lab treats a message or profile score of 40 or more as an alert. The curated examples are regression checks. The deliberately harder fictional messages demonstrate false alarms and missed scams. Neither set is a representative accuracy benchmark.

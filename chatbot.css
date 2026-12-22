@@ -1,0 +1,32 @@
+/* Unmask — guide chatbot (see chatbot.js). Colours come from styles.css. */
+.intro-on .chat { visibility: hidden; } /* wait until the intro has finished */
+main { padding-bottom: 88px; } /* room so the button never covers the footer */
+
+.chat-open, .chat-panel { position: fixed; z-index: 50; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+.chat-open { padding: 12px 18px; border: 0; border-radius: 999px; background: var(--grad); color: #041029; font: 700 14px var(--sans); cursor: pointer; box-shadow: 0 6px 22px rgba(2, 8, 24, .6); }
+.chat-open:hover { filter: brightness(1.1); }
+
+.chat-panel {
+  display: flex; flex-direction: column; width: min(370px, calc(100vw - 36px)); height: min(520px, calc(100dvh - 36px));
+  background: var(--panel-solid); border: 1px solid var(--line-strong); border-radius: 18px; box-shadow: 0 18px 50px rgba(2, 8, 24, .7); overflow: hidden;
+}
+.chat-head { display: flex; align-items: center; gap: 6px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
+.chat-head h2 { flex: 1; margin: 0; font-size: 16px; }
+.chat-clear, .chat-close { border: 0; border-radius: 8px; background: none; color: var(--muted); font: 600 13px var(--sans); padding: 7px 9px; cursor: pointer; }
+.chat-close { font-size: 22px; line-height: 1; }
+.chat-clear:hover, .chat-close:hover { color: var(--text); background: rgba(56, 160, 240, .16); }
+
+.chat-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 14px; }
+.chat-log p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.chat-bot > p, .chat-me { width: fit-content; max-width: 88%; padding: 9px 13px; border-radius: 14px; }
+.chat-bot > p { background: var(--panel-2); border-bottom-left-radius: 4px; }
+.chat-log .chat-me { flex: none; align-self: flex-end; background: var(--sky); color: #041029; border-bottom-right-radius: 4px; white-space: pre-wrap; max-height: 150px; overflow-y: auto; }
+.chat-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chat-actions .chip { padding: 8px 12px; border-color: var(--line-strong); font-weight: 600; }
+.chat-call { padding: 8px 14px; border-radius: 999px; background: var(--high); color: #26040c; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+.chat-form { display: flex; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; min-width: 0; }
+.chat-form button.primary { padding: 10px 14px; box-shadow: none; }
+.chat-note { margin: 0; padding: 0 14px 10px; font-size: 12px; color: var(--muted); }
+@media (max-width: 600px) { .chat-form input:not([type=checkbox]) { font-size: 16px; } } /* stops iPhone zooming in on focus */

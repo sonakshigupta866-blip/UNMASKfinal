@@ -49,7 +49,7 @@
   document.body.prepend(intro);
 
   const logo = intro.querySelector('.intro-logo');
-  const behind = () => document.querySelectorAll('.shell, a.skip');
+  const behind = () => document.querySelectorAll('.shell, a.skip, .chat');
   let timer = 0, state = 'playing';
 
   // While the intro covers the page, keep keyboard focus out of what is behind it.

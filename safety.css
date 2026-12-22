@@ -1,0 +1,20 @@
+/* Unmask — before and after a cyber crime (see safety.js). Colours come from styles.css. */
+#panel-safety .cards { align-items: start; }
+#panel-safety .ticks { margin: 0; }
+#panel-safety .ticks li { color: #dfe6fb; }
+#panel-safety .ticks li::before { content: '✓'; color: var(--teal); font-weight: 700; }
+#panel-safety li b { color: #fff; }
+.sos { display: flex; align-items: center; gap: 16px; margin: 12px 0 4px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 92, 122, .14); border: 1px solid rgba(255, 92, 122, .5); }
+.sos p { margin: 0; font-size: 14.5px; }
+.sos-call { flex: none; padding: 11px 18px; border-radius: 12px; background: var(--high); color: #26040c; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.sos-call:hover { filter: brightness(1.1); }
+@media (max-width: 600px) { .sos { flex-direction: column; align-items: stretch; gap: 10px; } .sos-call { text-align: center; } }
+@media (max-width: 820px) { .nav button:last-child { grid-column: 1 / -1; } }
+/* Short laptop screens: tighten the sidebar so the language buttons stay visible */
+@media (min-width: 821px) and (max-height: 820px) {
+  .sidebar { padding-block: 14px; gap: 8px; }
+  .logo-full { max-width: 180px; }
+  .brand { padding-bottom: 8px; }
+  .nav button { padding-block: 5px; }
+  .navhead { margin-top: 6px; }
+}
